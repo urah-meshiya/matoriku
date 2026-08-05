@@ -142,6 +142,7 @@ h1.main-title{
   color:var(--indigo-deep);
 }
 h1.main-title .accent{color:var(--hanko);}
+h1.main-title .tips{font-size: x-small;}
 .stats{
   font-size:13px;
   color:var(--ink-soft);
