@@ -238,17 +238,19 @@ class SongMerger {
       }
     }
 
-    // 4) 括弧・ダッシュなしで、末尾の「空白区切りの最後の塊」がキーワードを含むパターン。
-    //    間にスペースが無く日本語と英字がくっついている場合(例:「アコギアレンジCover」
-    //    「激エロRemix」)も、塊ごとまとめてラベルとして扱う。
-    const lastTokenMatch = trimmedTail.match(/[\s　]+(\S+)$/);
-    if (lastTokenMatch) {
-      const token = lastTokenMatch[1];
-      if (KEYWORD.test(token)) {
-        const base = trimmedTail.slice(0, lastTokenMatch.index).trim();
-        const result = finalize(base, token);
-        if (result) return result;
-      }
+    // 4) 末尾からトークンを遡り、キーワードに該当する間はまとめてラベルにする
+    const tokens = trimmedTail.split(/[\s　]+/);
+    const labelTokens = [];
+    let i = tokens.length - 1;
+    while (i >= 0 && (KEYWORD.test(tokens[i]) || SongMerger.DESCRIPTOR_WORDS.includes(tokens[i]))) {
+      labelTokens.unshift(tokens[i]);
+      i--;
+    }
+    if (labelTokens.length > 0 && i >= 0) {
+      const base = tokens.slice(0, i + 1).join(' ').trim();
+      const label = labelTokens.join(' ');
+      const result = finalize(base, label);
+      if (result) return result;
     }
 
     return null;
