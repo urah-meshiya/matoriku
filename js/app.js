@@ -143,6 +143,7 @@ class SongMerger {
       { title: 'ワンダーラスト (2019: A Self Odyssey)', base: 'ワンダーラスト', label: '2019: A Self Odyssey' },
       { title: '深海少女 -deep sea girl-', base: '深海少女', label: 'deep sea girl' },
       { title: '天樂 -双響-', base: '天樂', label: '双響' },
+      { title: '三日月ステップ2023', base: '三日月ステップ', label: '2023' },
     ];
   }
 
